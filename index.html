@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Mostain Ahmed · Senior Software Engineer, Frankfurt</title>
+<meta name="description" content="Senior full-stack software engineer, strongest on the backend. 8 years. Search across 12M+ companies, long-running async jobs, and MCP tools for AI assistants. Frankfurt, open to hybrid, remote or relocation.">
+<meta property="og:title" content="Syed Mostain Ahmed · Senior Software Engineer">
+<meta property="og:description" content="Search across 12M+ companies, long-running async jobs, and tools AI assistants can use.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='16' r='6' fill='%23E4572E'/%3E%3Ccircle cx='25' cy='9' r='4' fill='%231F7A8C'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%231F7A8C'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+
+<header class="hero">
+  <svg id="field" class="field" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hero-text">
+    <h1>Syed Mostain Ahmed</h1>
+    <div class="facts">
+      <strong>Senior full-stack software engineer, strongest on the backend. 8 years.</strong>
+      <span>PHP/Laravel, Python, TypeScript/Vue, Elasticsearch, tools for AI assistants (MCP)</span>
+      <span>Frankfurt. Hybrid, remote, or open to relocating. Available now.</span>
+      <span>Permanent residence in Germany, no visa needed. English, German A2.</span>
+    </div>
+    <p class="lede">I build search across 12 million companies, long-running, expensive jobs that never run twice for the same question, and tools AI assistants can use.</p>
+    <div class="actions">
+      <a class="btn" href="cv/CV_Syed_Mostain_Ahmed.pdf" download>Download CV</a>
+      <a class="btn ghost" href="cv/Lebenslauf_Syed_Mostain_Ahmed.pdf" download lang="de">Lebenslauf (Deutsch)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mostain-ahmed/">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Mostainahmed">GitHub</a>
+      <a class="btn ghost" data-mail="moc.liamg@demhaniatsom"></a>
+    </div>
+  </div>
+  <div class="controls">
+    <span class="badge">Demo data</span>
+    <button class="chip" type="button" data-filter="germany" aria-pressed="false">Germany only</button>
+    <button class="chip" type="button" data-filter="maker" aria-pressed="false">Manufacturers only</button>
+    <button class="linkbtn" type="button" id="another">Pick another company</button>
+  </div>
+  <p class="caption"><span>Each dot is a company. Pick one: a quick search finds its nearest neighbours in seconds. Then a deeper ranking runs as a long, expensive job, and its results arrive live, by webhook. Sped up here. I built the quick search, and the async flow around the deep ranking. <a href="work/similar-search.html">How the search works</a></span></p>
+</header>
+
+<div class="real" aria-label="The real system, approximate numbers">
+  <div class="wrap">
+    <span><b>The real system (approx.)</b></span>
+    <span>12M+ companies</span>
+    <span>quick search: about 3–4 seconds</span>
+    <span>deep ranking: minutes, async, never run twice</span>
+    <span>filters inside the search</span>
+  </div>
+</div>
+
+<main>
+  <section class="chapter left" id="work">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">Matchory, 2023–2026</p>
+        <h2>Expensive jobs that take minutes. Never run twice.</h2>
+        <ul class="points"><li>A run starts or joins one in progress. Results come back by webhook.</li><li>Row locks and a fresh token per run stop races and late replies.</li><li>Never retry a timeout on an expensive call.</li><li>I built both sides: the Laravel app and the Python microservice.</li></ul>
+        <a class="more" href="work/async-jobs.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene matchory" viewBox="0 0 320 170" role="img" aria-label="A request travels from the browser or an AI assistant through the app to a microservice and ranking job, then comes back by webhook as a live update.">
+              <path class="track" d="M60 40 H260 V130 H60"/>
+              <g class="node n1"><rect x="14" y="24" width="92" height="32" rx="6"/><text x="60" y="44">Browser or AI</text></g>
+              <g class="node n2"><rect x="124" y="24" width="72" height="32" rx="6"/><text x="160" y="44">App</text></g>
+              <g class="node n3"><rect x="214" y="24" width="92" height="32" rx="6"/><text x="260" y="44">Microservice</text></g>
+              <g class="node n4"><rect x="214" y="114" width="92" height="32" rx="6"/><text x="260" y="134">Ranking job</text></g>
+              <g class="node n5"><rect x="124" y="114" width="72" height="32" rx="6"/><text x="160" y="134">Webhook</text></g>
+              <g class="node n6"><rect x="14" y="114" width="92" height="32" rx="6"/><text x="60" y="134">Live update</text></g>
+              <circle class="packet" r="6"/>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter right" id="search">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">Matchory, 2025</p>
+        <h2>Similar suppliers among 12M+ companies, in seconds.</h2>
+        <ul class="points"><li>I wrote the search: approximate nearest neighbours on precomputed company vectors.</li><li>Filters sit inside the search, so they narrow the matches instead of throwing them away.</li><li>Tuned step by step for speed and match quality: about 3–4 seconds per search.</li></ul>
+        <a class="more" href="work/similar-search.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene knn" viewBox="0 0 360 200" role="img" aria-label="Filtering after the search leaves 2 matches. Filtering inside the search still finds 6.">
+              <text class="h" x="20" y="28">Filter after</text><text class="h" x="196" y="28">Filter inside</text>
+              <line class="split" x1="180" y1="16" x2="180" y2="186"/>
+              <g class="after">
+                <circle class="q" cx="90" cy="100" r="7"/>
+                <circle class="m" cx="62" cy="78" r="5"/><circle class="m drop" cx="118" cy="74" r="5"/><circle class="m drop" cx="56" cy="124" r="5"/>
+                <circle class="m" cx="122" cy="126" r="5"/><circle class="m drop" cx="90" cy="60" r="5"/><circle class="m drop" cx="96" cy="142" r="5"/>
+                <text class="res" x="20" y="180">2 matches left</text>
+              </g>
+              <g class="inside">
+                <circle class="q" cx="270" cy="100" r="7"/>
+                <circle class="m" cx="242" cy="78" r="5"/><circle class="m" cx="302" cy="126" r="5"/><circle class="m" cx="236" cy="132" r="5"/>
+                <circle class="m" cx="310" cy="70" r="5"/><circle class="m" cx="268" cy="150" r="5"/><circle class="m" cx="276" cy="52" r="5"/>
+                <text class="res good" x="196" y="180">6 matches, all in Germany</text>
+              </g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter left" id="ai">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">Matchory, 2026</p>
+        <h2>A tool AI assistants can call.</h2>
+        <ul class="points"><li>Streams progress while the search runs.</li><li>Hands back a resume ID before the client's 60-second limit.</li><li>Tells the assistant which filters it really applied.</li><li>I built it on our MCP server, for both the fast search and the slow ranking.</li></ul>
+        <a class="more" href="work/ai-tool.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene ai" viewBox="0 0 360 200" role="img" aria-label="An AI assistant asks for similar suppliers in Germany. Progress streams back, then the result arrives with the filters it applied.">
+              <g class="ask"><rect x="16" y="14" width="250" height="34" rx="17"/><text x="32" y="36">Find suppliers like this one, in Germany</text></g>
+              <text class="tool" x="16" y="74">find_similar_companies</text>
+              <g class="prog p1"><circle cx="24" cy="94" r="4"/><text x="36" y="98">running… progress update</text></g>
+              <g class="prog p2"><circle cx="24" cy="114" r="4"/><text x="36" y="118">running… progress update</text></g>
+              <g class="result"><rect x="16" y="134" width="328" height="52" rx="10"/><text class="big" x="30" y="156">Similar suppliers found</text><text x="30" y="175">Filter applied: Germany. Ignored: none.</text></g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter right" id="upload">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">Matchory, 2025–2026</p>
+        <h2>Messy supplier lists, cleaned before matching.</h2>
+        <ul class="points"><li>Every uploaded row gets a fingerprint: external ID, then website, then name and country.</li><li>I built the merge before matching, and a second one after it that catches the rest.</li><li>Live progress, failed rows and merged duplicates, right on screen.</li></ul>
+        <a class="more" href="work/upload-dedupe.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene dedupe" viewBox="0 0 360 200" role="img" aria-label="Six uploaded rows get fingerprints. Three copies merge, so only three rows are sent for paid matching.">
+              <text class="h" x="16" y="18">Uploaded list</text><text class="h key-h" x="200" y="18">Fingerprint</text>
+              <g class="row " style="--i:0"><rect x="16" y="29" width="328" height="20" rx="4"/><text class="name" x="26" y="44">ACME GmbH</text><text class="key" x="200" y="44">acme.de</text></g><g class="row dup" style="--i:1"><rect x="16" y="51" width="328" height="20" rx="4"/><text class="name" x="26" y="66">www.acme.de</text><text class="key" x="200" y="66">acme.de</text></g><g class="row dup" style="--i:2"><rect x="16" y="73" width="328" height="20" rx="4"/><text class="name" x="26" y="88">Acme Gmbh </text><text class="key" x="200" y="88">acme.de</text></g><g class="row " style="--i:3"><rect x="16" y="95" width="328" height="20" rx="4"/><text class="name" x="26" y="110">Nordlicht Metall AG</text><text class="key" x="200" y="110">nordlicht metall, DE</text></g><g class="row dup" style="--i:4"><rect x="16" y="117" width="328" height="20" rx="4"/><text class="name" x="26" y="132">Nordlicht Metall</text><text class="key" x="200" y="132">nordlicht metall, DE</text></g><g class="row " style="--i:5"><rect x="16" y="139" width="328" height="20" rx="4"/><text class="name" x="26" y="154">Brightway Ltd</text><text class="key" x="200" y="154">brightway, UK</text></g>
+              <text class="res" x="16" y="190">Sent for matching: 3 of 6</text>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter left" id="compare">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">Matchory, 2025</p>
+        <h2>Compare suppliers side by side.</h2>
+        <ul class="points"><li>One column per supplier: facts and evaluation answers, row by row.</li><li>I built it in Vue, with a shared store that loads profiles in parallel and caches them.</li><li>One click shares the view with a colleague.</li></ul>
+        <a class="more" href="work/comparison.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene compare" viewBox="0 0 360 200" role="img" aria-label="A list of supplier cards turns into a side-by-side table with facts and evaluation answers, then a link is shared.">
+              <g class="list">
+                <rect x="40" y="24" width="280" height="40" rx="8"/><text x="56" y="49">Supplier A</text>
+                <rect x="40" y="74" width="280" height="40" rx="8"/><text x="56" y="99">Supplier B</text>
+                <rect x="40" y="124" width="280" height="40" rx="8"/><text x="56" y="149">Supplier C</text>
+              </g>
+              <g class="table">
+                <g class="col c1"><rect x="110" y="16" width="76" height="28" rx="6"/><text x="148" y="35">Supplier A</text></g>
+                <g class="col c2"><rect x="192" y="16" width="76" height="28" rx="6"/><text x="230" y="35">Supplier B</text></g>
+                <g class="col c3"><rect x="274" y="16" width="76" height="28" rx="6"/><text x="312" y="35">Supplier C</text></g>
+                <text class="lab" x="12" y="68">Country</text><text class="lab" x="12" y="96">Employees</text><text class="lab" x="12" y="124">Certificates</text><text class="lab" x="12" y="152">Your evaluation</text>
+                <g class="cells">
+                  <text x="148" y="68">DE</text><text x="230" y="68">PL</text><text x="312" y="68">DE</text>
+                  <text x="148" y="96">50–200</text><text x="230" y="96">200+</text><text x="312" y="96">10–50</text>
+                  <text x="148" y="124">ISO 9001</text><text x="230" y="124">ISO 14001</text><text x="312" y="124">none</text>
+                  <text x="148" y="152">Yes</text><text x="230" y="152">Yes</text><text x="312" y="152">No</text>
+                </g>
+              </g>
+              <g class="share"><rect x="110" y="168" width="140" height="24" rx="12"/><text x="180" y="184">Link shared</text></g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter right" id="grid">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">Matchory, 2026</p>
+        <h2>One spreadsheet. Every open tab in sync.</h2>
+        <ul class="points"><li>Phases and evaluation answers are edited right in the grid.</li><li>Edits reach other open tabs over websockets.</li><li>I hardened the sync: change stamps decide which value is newer, so a stale read never wins.</li></ul>
+        <a class="more" href="work/grid-sync.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene sync" viewBox="0 0 360 200" role="img" aria-label="A cell is edited in one browser tab and the change appears in the other open tab.">
+              <g class="tab a"><text class="h" x="16" y="20">Tab A</text><rect class="cell" x="16" y="30" width="50" height="28"/><rect class="cell" x="68" y="30" width="50" height="28"/><rect class="cell" x="120" y="30" width="50" height="28"/><rect class="cell" x="16" y="60" width="50" height="28"/><rect class="cell" x="68" y="60" width="50" height="28"/><rect class="cell" x="120" y="60" width="50" height="28"/><rect class="cell" x="16" y="90" width="50" height="28"/><rect class="cell" x="68" y="90" width="50" height="28"/><rect class="cell" x="120" y="90" width="50" height="28"/><rect class="cell" x="16" y="120" width="50" height="28"/><rect class="cell" x="68" y="120" width="50" height="28"/><rect class="cell" x="120" y="120" width="50" height="28"/><text class="v" x="93" y="109">Yes</text></g><g class="tab b"><text class="h" x="190" y="20">Tab B</text><rect class="cell" x="190" y="30" width="50" height="28"/><rect class="cell" x="242" y="30" width="50" height="28"/><rect class="cell" x="294" y="30" width="50" height="28"/><rect class="cell" x="190" y="60" width="50" height="28"/><rect class="cell" x="242" y="60" width="50" height="28"/><rect class="cell" x="294" y="60" width="50" height="28"/><rect class="cell" x="190" y="90" width="50" height="28"/><rect class="cell" x="242" y="90" width="50" height="28"/><rect class="cell" x="294" y="90" width="50" height="28"/><rect class="cell" x="190" y="120" width="50" height="28"/><rect class="cell" x="242" y="120" width="50" height="28"/><rect class="cell" x="294" y="120" width="50" height="28"/><text class="v" x="267" y="109">Yes</text></g>
+              <rect class="edit" x="68" y="90" width="50" height="28"/>
+              <rect class="flash" x="242" y="90" width="50" height="28"/>
+              <text class="res" x="16" y="182">Edit in Tab A, live in Tab B. Newer change wins.</text>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter left" id="ci">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">Matchory, 2024–2025</p>
+        <h2>Every deploy checks the main journeys.</h2>
+        <ul class="points"><li>I built the smoke tests that run against the live app after each deploy.</li><li>A full end-to-end suite runs in a fresh Docker environment in CI.</li><li>Test data is seeded through the database, not clicked through the UI.</li></ul>
+        <a class="more" href="work/tests-ci.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene ci" viewBox="0 0 360 200" role="img" aria-label="After a deploy, smoke tests check four main user journeys, then the release is marked as checked.">
+              <g class="pipe"><rect x="16" y="16" width="96" height="30" rx="15"/><text x="64" y="36">Deploy</text>
+              <line x1="112" y1="31" x2="140" y2="31"/>
+              <rect class="smoke" x="140" y="16" width="120" height="30" rx="15"/><text x="200" y="36">Smoke tests</text></g>
+              <g class="step" style="--i:0"><circle cx="32" cy="74" r="8"/><path d="M28 74 l3 3 l6 -6"/><text x="48" y="78">Create a project</text></g><g class="step" style="--i:1"><circle cx="32" cy="98" r="8"/><path d="M28 98 l3 3 l6 -6"/><text x="48" y="102">Search suppliers</text></g><g class="step" style="--i:2"><circle cx="32" cy="122" r="8"/><path d="M28 122 l3 3 l6 -6"/><text x="48" y="126">Add to a phase</text></g><g class="step" style="--i:3"><circle cx="32" cy="146" r="8"/><path d="M28 146 l3 3 l6 -6"/><text x="48" y="150">Open a profile</text></g>
+              <g class="ok"><rect x="16" y="168" width="150" height="24" rx="12"/><text x="91" y="184">Release checked</text></g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter right" id="voice">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">VoiceCollect, 2022–2023</p>
+        <h2>Air-traffic radio, made searchable.</h2>
+        <ul class="points"><li>I built the Spring Boot upload and the Python speech-to-text service with Vosk.</li><li>Runs offline, because the audio is sensitive.</li><li>The speech engine sits behind an interface, swappable by config.</li></ul>
+        
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene voice" viewBox="0 0 320 170" role="img" aria-label="Radio audio turns into text, and a search for the word runway finds it.">
+              <g class="bars"><rect x="20" y="57" width="6" height="26" rx="3" style="--d:0.00s"/><rect x="30" y="55" width="6" height="30" rx="3" style="--d:0.03s"/><rect x="40" y="61" width="6" height="18" rx="3" style="--d:0.06s"/><rect x="50" y="41" width="6" height="58" rx="3" style="--d:0.09s"/><rect x="60" y="52" width="6" height="36" rx="3" style="--d:0.12s"/><rect x="70" y="49" width="6" height="42" rx="3" style="--d:0.15s"/><rect x="80" y="60" width="6" height="20" rx="3" style="--d:0.18s"/><rect x="90" y="62" width="6" height="16" rx="3" style="--d:0.21s"/><rect x="100" y="62" width="6" height="16" rx="3" style="--d:0.24s"/><rect x="110" y="64" width="6" height="12" rx="3" style="--d:0.27s"/><rect x="120" y="52" width="6" height="36" rx="3" style="--d:0.30s"/><rect x="130" y="47" width="6" height="46" rx="3" style="--d:0.33s"/><rect x="140" y="55" width="6" height="30" rx="3" style="--d:0.36s"/><rect x="150" y="39" width="6" height="62" rx="3" style="--d:0.39s"/><rect x="160" y="40" width="6" height="60" rx="3" style="--d:0.42s"/><rect x="170" y="63" width="6" height="14" rx="3" style="--d:0.45s"/><rect x="180" y="57" width="6" height="26" rx="3" style="--d:0.48s"/><rect x="190" y="48" width="6" height="44" rx="3" style="--d:0.51s"/><rect x="200" y="47" width="6" height="46" rx="3" style="--d:0.54s"/><rect x="210" y="53" width="6" height="34" rx="3" style="--d:0.57s"/><rect x="220" y="56" width="6" height="28" rx="3" style="--d:0.60s"/><rect x="230" y="40" width="6" height="60" rx="3" style="--d:0.63s"/><rect x="240" y="59" width="6" height="22" rx="3" style="--d:0.66s"/><rect x="250" y="38" width="6" height="64" rx="3" style="--d:0.69s"/><rect x="260" y="61" width="6" height="18" rx="3" style="--d:0.72s"/><rect x="270" y="56" width="6" height="28" rx="3" style="--d:0.75s"/><rect x="280" y="58" width="6" height="24" rx="3" style="--d:0.78s"/><rect x="290" y="64" width="6" height="12" rx="3" style="--d:0.81s"/><rect x="300" y="38" width="6" height="64" rx="3" style="--d:0.84s"/></g>
+              <text class="words" x="20" y="118">“… cleared to land, <tspan class="hit">runway</tspan> two five …”</text>
+              <g class="search"><rect x="20" y="134" width="132" height="26" rx="13"/><text x="36" y="151">Search: runway</text></g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter left" id="exam">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">BluBird Interactive, 2020–2022</p>
+        <h2>English exams, scored by software.</h2>
+        <ul class="points"><li>A complete online coaching app for the PTE English exam, similar to IELTS: practice tests, mock exams, study plans and results.</li><li>Teachers set the questions. The software scored every answer, with no human grader.</li><li>Students who disagreed with a score could appeal it.</li><li>A team of two: I built the backend and led the project end to end, with one frontend engineer.</li></ul>
+        <a class="more" href="work/exam-scoring.html">Read the case study</a>
+        
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene score" viewBox="0 0 320 170" role="img" aria-label="An exam answer is scored automatically on content, fluency and pronunciation. The student can appeal the score.">
+              <text class="label" x="20" y="30">Answer submitted, scoring…</text>
+              <text class="crit" x="20" y="66">Content</text><rect class="bg" x="130" y="56" width="170" height="12" rx="6"/><rect class="fill f1" x="130" y="56" width="150" height="12" rx="6"/>
+              <text class="crit" x="20" y="100">Fluency</text><rect class="bg" x="130" y="90" width="170" height="12" rx="6"/><rect class="fill f2" x="130" y="90" width="120" height="12" rx="6"/>
+              <text class="crit" x="20" y="134">Pronunciation</text><rect class="bg" x="130" y="124" width="170" height="12" rx="6"/><rect class="fill f3" x="130" y="124" width="135" height="12" rx="6"/>
+              <text class="done" x="20" y="162">Scored automatically</text><g class="appeal"><rect x="178" y="146" width="122" height="22" rx="11"/><text x="239" y="161">Appeal this score</text></g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter right" id="shops">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">BluBird Interactive, 2020–2022</p>
+        <h2>Anyone can build their own online shop.</h2>
+        <ul class="points"><li>A SaaS platform: shop owners design their store and start selling.</li><li>I designed and built the REST API behind the storefronts and the admin panel, and planned the project flow.</li><li>Shops take card payments through Stripe.</li></ul>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene saas" viewBox="0 0 360 200" role="img" aria-label="One platform powers three different online shops. An order from one shop is paid via Stripe and arrives in its admin panel.">
+              <g class="shop s1"><rect class="win" x="16" y="20" width="100" height="112" rx="8"/><rect x="16" y="20" width="100" height="18" rx="8" fill="#1F7A8C"/><rect x="16" y="30" width="100" height="8" fill="#1F7A8C"/><text class="sn" x="66" y="33">Tea shop</text>
+                <rect class="p" x="26" y="48" width="36" height="30" rx="4" fill="#1F7A8C" opacity=".25"/><rect class="p" x="70" y="48" width="36" height="30" rx="4" fill="#1F7A8C" opacity=".25"/>
+                <rect class="p" x="26" y="86" width="36" height="30" rx="4" fill="#1F7A8C" opacity=".25"/><rect class="p" x="70" y="86" width="36" height="30" rx="4" fill="#1F7A8C" opacity=".25"/></g><g class="shop s2"><rect class="win" x="130" y="20" width="100" height="112" rx="8"/><rect x="130" y="20" width="100" height="18" rx="8" fill="#B8401C"/><rect x="130" y="30" width="100" height="8" fill="#B8401C"/><text class="sn" x="180" y="33">Bike parts</text>
+                <rect class="p" x="140" y="48" width="36" height="30" rx="4" fill="#B8401C" opacity=".25"/><rect class="p" x="184" y="48" width="36" height="30" rx="4" fill="#B8401C" opacity=".25"/>
+                <rect class="p" x="140" y="86" width="36" height="30" rx="4" fill="#B8401C" opacity=".25"/><rect class="p" x="184" y="86" width="36" height="30" rx="4" fill="#B8401C" opacity=".25"/></g><g class="shop s3"><rect class="win" x="244" y="20" width="100" height="112" rx="8"/><rect x="244" y="20" width="100" height="18" rx="8" fill="#6A3D9A"/><rect x="244" y="30" width="100" height="8" fill="#6A3D9A"/><text class="sn" x="294" y="33">Handloom</text>
+                <rect class="p" x="254" y="48" width="36" height="30" rx="4" fill="#6A3D9A" opacity=".25"/><rect class="p" x="298" y="48" width="36" height="30" rx="4" fill="#6A3D9A" opacity=".25"/>
+                <rect class="p" x="254" y="86" width="36" height="30" rx="4" fill="#6A3D9A" opacity=".25"/><rect class="p" x="298" y="86" width="36" height="30" rx="4" fill="#6A3D9A" opacity=".25"/></g>
+              <g class="platform"><rect x="100" y="148" width="160" height="28" rx="14"/><text x="180" y="166">One platform, many shops</text></g>
+              <circle class="order" cx="180" cy="80" r="6"/>
+              <g class="admin"><rect x="250" y="148" width="96" height="40" rx="8"/><text x="298" y="164">Admin panel</text><text class="o" x="298" y="180">Paid via Stripe</text></g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter left" id="gateway">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">BluBird Interactive, 2020–2022</p>
+        <h2>When the docs are wrong, read the code.</h2>
+        <ul class="points"><li>A client chose a brand-new payment gateway. Following its official docs, every request failed with the same configuration error.</li><li>Support didn't answer, and a senior colleague couldn't spot it either.</li><li>On day four I stopped trusting the docs and read the gateway's own sample projects on GitHub, line by line.</li><li>The docs had the config wrong. I built it like the samples, and the payments went through.</li></ul>
+        <a class="more" href="work/payment-gateway.html">Read the case study</a>
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene debug" viewBox="0 0 360 200" role="img" aria-label="Three days of the same configuration error. On day four, comparing the official docs with the gateway's sample project shows one config line that differs, and the payment succeeds.">
+              <g class="pane docs"><rect class="box" x="16" y="16" width="156" height="104" rx="8"/><text class="h" x="28" y="34">Official docs</text><rect class="ln" x="28" y="46" width="110" height="8" rx="4"/><rect class="ln" x="28" y="62" width="84" height="8" rx="4"/><rect class="ln bad" x="28" y="78" width="120" height="8" rx="4"/><rect class="ln" x="28" y="94" width="96" height="8" rx="4"/></g><g class="pane sample"><rect class="box" x="188" y="16" width="156" height="104" rx="8"/><text class="h" x="200" y="34">Their sample project</text><rect class="ln" x="200" y="46" width="110" height="8" rx="4"/><rect class="ln" x="200" y="62" width="84" height="8" rx="4"/><rect class="ln good" x="200" y="78" width="120" height="8" rx="4"/><rect class="ln" x="200" y="94" width="96" height="8" rx="4"/></g>
+              <g class="day d0" style="--i:0"><text x="16" y="146">Day 1</text><rect x="16" y="152" width="76" height="20" rx="10"/><text class="e" x="54" y="166">config error</text></g><g class="day d1" style="--i:1"><text x="102" y="146">Day 2</text><rect x="102" y="152" width="76" height="20" rx="10"/><text class="e" x="140" y="166">config error</text></g><g class="day d2" style="--i:2"><text x="188" y="146">Day 3</text><rect x="188" y="152" width="76" height="20" rx="10"/><text class="e" x="226" y="166">config error</text></g>
+              <g class="win"><text x="274" y="146">Day 4</text><rect x="274" y="152" width="76" height="20" rx="10"/><text class="e" x="312" y="166">it works</text></g>
+              <g class="done"><rect x="16" y="178" width="140" height="18" rx="9"/><text x="86" y="191">Payment successful</text></g>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <section class="chapter right" id="fleet">
+    <div class="stage">
+      <div class="copy">
+        <p class="who">E.B Solutions, 2020</p>
+        <h2>100+ vehicles. No paid distance API.</h2>
+        <ul class="points"><li>I built the PHP backend: GPS points every few seconds, summed with the Haversine formula.</li><li>An estimated $15,000 saved every quarter.</li></ul>
+        
+      </div>
+      <div class="scene-wrap">
+            <svg class="scene fleet" viewBox="0 0 320 170" role="img" aria-label="A service van drives a route while the distance driven adds up from its GPS points.">
+              <path class="road" d="M24 140 C70 140 70 90 120 90 S180 40 220 60 S270 120 296 40"/>
+              <path class="route" d="M24 140 C70 140 70 90 120 90 S180 40 220 60 S270 120 296 40"/>
+              <g class="pings"></g>
+              <circle class="van" r="7"/>
+              <text class="km" x="24" y="30">Distance: <tspan data-count="12.4">0.0</tspan> km</text>
+              <text class="note" x="24" y="48">summed from GPS points, no paid API</text>
+            </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="strengths" class="plain">
+    <div class="wrap">
+      <h2 class="big">What I'm good at</h2>
+      <div class="strengths">
+        <div class="strength"><h3>Systems that hold up when things go wrong.</h3><p>I design for the reply that never comes, comes twice or comes late.</p><p class="seen">Expensive async jobs, live sync between open tabs, upload cancel races at Matchory.</p></div>
+        <div class="strength"><h3>Finding the real cause.</h3><p>I keep digging until I can prove why something breaks, not just make it go away.</p><p class="seen">A payment gateway with wrong official docs at BluBird. A bug that only showed against the real service at Matchory.</p></div>
+        <div class="strength"><h3>Owning features end to end.</h3><p>Data model, API, UI, tests and rollout, from the first idea to the live feature.</p><p class="seen">Supplier comparison and the AI tool at Matchory, the shop-builder API at BluBird, fleet tracking at E.B Solutions.</p></div>
+        <div class="strength"><h3>Clear contracts for others.</h3><p>APIs, docs and tools that other developers and AI assistants can rely on.</p><p class="seen">The MCP tool at Matchory. REST APIs with Jira and Confluence docs for frontend and mobile teams at BluBird.</p></div>
+        <div class="strength"><h3>Shipping safely.</h3><p>Tests that fail for the right reason, checks on every deploy, feature flags, and careful review of AI-written code.</p><p class="seen">The end-to-end and smoke test suite in CI, and review loops with Claude Code at Matchory.</p></div>
+        <div class="strength"><h3>Learning a new stack fast.</h3><p>I pick the language that fits the problem and get productive quickly.</p><p class="seen">PHP, Python, Java with Spring Boot, TypeScript and Android across five teams.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="plain">
+    <div class="wrap">
+      <h2 class="big">Tools</h2>
+      <dl class="tools">
+        <dt>Daily for 3 years</dt><dd>PHP 8, Laravel (Horizon, Reverb, Nova), TypeScript, Vue 3, Elasticsearch, PostgreSQL, Cypress, MCP</dd>
+        <dt>In production, smaller scope</dt><dd>Python (aiohttp, pytest), Java, Spring Boot</dd>
+        <dt>Earlier</dt><dd>Android (Java), MySQL, CodeIgniter, AWS EC2</dd>
+        <dt>Around it</dt><dd>REST APIs, webhooks, WebSockets, queues, CI/CD (Bitbucket Pipelines), Docker for test environments, Prometheus metrics, Git, Claude Code</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="earlier" class="plain">
+    <div class="wrap">
+      <h2 class="big">Earlier</h2>
+      <dl class="earlier">
+        <dt>Jun 2018 – Mar 2020</dt><dd><b>Freelance and contract work</b>, Bangladesh. Android trainer for university students; apps for a food-delivery start-up and a web-hosting company.</dd>
+        <dt>Feb – May 2018</dt><dd><b>Intern, W3 Engineers</b>, Bangladesh. SnackTime, an office meal-ordering Android app.</dd>
+        <dt>2013 – 2018</dt><dd><b>B.Sc. Computer Science and Engineering</b>, BSMRSTU.</dd>
+        <dt>Languages</dt><dd>English (full professional), Bengali (native), German (A2, working toward B1).</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="contact">
+  <div class="wrap">
+    <p class="big">Looking for a backend or full-stack engineer? I'd like to hear about the problem.</p>
+    <nav aria-label="Contact">
+      <a data-mail="moc.liamg@demhaniatsom"></a>
+      <a href="https://www.linkedin.com/in/mostain-ahmed/">LinkedIn</a>
+      <a href="https://github.com/Mostainahmed">GitHub</a>
+      <a href="cv/CV_Syed_Mostain_Ahmed.pdf" download>CV</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<script src="hero.js" defer></script>
+<script src="scenes.js" defer></script>
+<script src="chapters.js" defer></script>
+</body>
+</html>

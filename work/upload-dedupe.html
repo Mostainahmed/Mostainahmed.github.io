@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messy supplier lists, cleaned before matching · Syed Mostain Ahmed</title>
+<meta name="description" content="De-duplicating customer uploads before and after a slow, expensive matching step.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#upload">Back to all work</a>
+<h1>Messy supplier lists, cleaned before matching</h1>
+<p class="sub">De-duplicating customer uploads before and after a slow, expensive matching step.</p>
+<h2>The problem</h2>
+<p>Customers uploaded their own supplier lists as Excel or CSV files. The lists were messy: the same supplier many times, different column names, rich-text and money-formatted cells. Every row had to become a known company with a stable ID, so the customer could see their whole portfolio. Every duplicate sent to matching slowed it down and cluttered the screen.</p>
+<h2>My part</h2>
+<p>I rewrote the identification flow into queued jobs with an async callback, moved upload matching to batches with a signed webhook and live progress, and built the de-duplication before and after matching. Colleagues built the original import pipeline, the column mapper and the first duplicate step.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Upload file ──▶ columns mapped ──▶ rows read ──▶ bulk insert
+  ──▶ BEFORE MATCHING: fingerprint, merge, mark copies
+  ──▶ unique rows in batches ──▶ matching service
+  ──▶ webhook / polling ──▶ a company ID for each row
+  ──▶ AFTER MATCHING: merge rows that got the same ID
+  ──▶ run finished ──▶ live update in the browser</div>
+<h2>Key decisions</h2>
+<ul><li><b>A fingerprint in priority order.</b> External ID first, then the website domain without “www”, then the normalised name and country, with extra spaces and legal suffixes like GmbH or Ltd removed.</li><li><b>A cheap check first, an exact check later.</b> The fingerprint catches most copies before matching. A second merge after matching catches rows that only turn out to be the same company once they have an ID.</li><li><b>Mark copies, don’t delete them.</b> I soft-deleted copies with a “duplicate” note pointing to the row we kept, so users could see what happened.</li><li><b>An idempotent entry point, not a unique index.</b> Production already had duplicates, so a unique-index migration would have failed. I made the entry point skip websites that were already being identified.</li></ul>
+<h2>What went wrong</h2>
+<ul><li>A cancel could arrive at the same moment as the matching callback. I fixed it by re-reading the row under a lock inside a transaction, on both paths.</li><li>A late failure from downstream could flip a finished run to “failed”. I added a guard so a finished run stays finished.</li><li>The HTTP timeout was far too short for big batches. I tuned the retries and job timeouts.</li></ul>
+<h2>Result</h2>
+<p>Uploads were de-duplicated before matching, so copies were no longer sent. Users saw live progress, failed rows and merged duplicates on screen.</p>
+<h2>What I’d do differently</h2>
+<p>Draw the run’s state machine first, because many bugs were status races. Add a fuzzy-name step, tested on real anonymised files. Track pipeline numbers: rows in, duplicates removed, match rate.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

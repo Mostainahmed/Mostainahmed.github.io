@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the docs are wrong, read the code · Syed Mostain Ahmed</title>
+<meta name="description" content="Getting a brand-new payment gateway to work when its official documentation was wrong.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#gateway">Back to all work</a>
+<h1>When the docs are wrong, read the code</h1>
+<p class="sub">Getting a brand-new payment gateway to work when its official documentation was wrong.</p>
+<h2>The problem</h2>
+<p>A client wanted to use a brand-new payment gateway, and my project manager asked me to integrate it into our Laravel backend. The vendor’s sample projects were thin and vague.</p>
+<h2>My part</h2>
+<p>I owned the integration and the debugging.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Days 1–3: follow the official docs ──▶ the same configuration error every time
+  ──▶ check our own code ──▶ ask the vendor (no reply) ──▶ ask a senior colleague (stuck too)
+Day 4: read the vendor’s sample projects on GitHub ──▶ compare the configs
+  ──▶ build it like the samples ──▶ payments work</div>
+<h2>Key decisions</h2>
+<ul><li><b>Change strategy when one stops working.</b> First our own code, then the vendor, then a senior colleague, then the vendor’s own code.</li><li><b>Treat docs as a claim to check.</b> Working sample code is stronger evidence than documentation.</li><li><b>Prove it with a small experiment.</b> I built the integration exactly like their sample before calling it solved.</li></ul>
+<h2>What went wrong</h2>
+<p>I spent three days in our own code before comparing the docs with the vendor’s working samples.</p>
+<h2>Result</h2>
+<p>Payments went through. The root cause was mistakes in the configuration shown in the vendor’s official docs. Their sample code was correct.</p>
+<h2>What I’d do differently</h2>
+<p>Compare the docs with any working sample on day one, and report the documentation error back to the vendor so others don’t hit it.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding look-alike suppliers among 12M+ companies · Syed Mostain Ahmed</title>
+<meta name="description" content="A similarity search that answers in about 3–4 seconds.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#work">Back to all work</a>
+<h1>Finding look-alike suppliers among 12M+ companies</h1>
+<p class="sub">A similarity search that answers in about 3–4 seconds.</p>
+<h2>The problem</h2>
+<p>A buyer looks at one supplier and asks, “Who else is like this one?” The tab for that question returned nothing.</p>
+<h2>My part</h2>
+<p>I built the search end to end: an Elasticsearch kNN query on each company’s precomputed product vector (the vectors came from our data team), location and category filters inside the query, the API, and the Vue tab with “add to project” on every result, behind a feature flag.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Tab ── similar(company, filters) ──▶ API
+API ── read the company’s vector ──▶ Elasticsearch
+API ── kNN(vector, k, candidates, filters inside) ──▶ Elasticsearch
+Elasticsearch ── top matches + filter counts ──▶ API ──▶ cards</div>
+<h2>Key decisions</h2>
+<ul><li><b>One average vector per company, not one per product.</b> I tried both side by side and kept the average. Simpler and faster. The cost: a company with very mixed products gets “blurred”.</li><li><b>Filters inside the kNN query, not after it.</b> Filtering after can throw away most of the top matches. Filtering inside narrows the matches instead.</li><li><b>Approximate search, tuned in steps.</b> I raised the candidate pool and the number of results step by step. More candidates usually means better matches, but each query costs more.</li><li><b>Feature flag.</b> We could roll it out slowly and turn it off without a deploy.</li></ul>
+<h2>What went wrong</h2>
+<p>I tuned those numbers by feel and never measured match quality and speed for each setting.</p>
+<h2>Result</h2>
+<p>The tab went from empty to a working feature with filters, counts and add-to-project, answering in about 3–4 seconds. Later versions were built on it.</p>
+<h2>What I’d do differently</h2>
+<p>Measure match quality and speed for each setting. Add a test that proves each filter really cuts the results. Put query building in its own class from day one, not in a controller.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

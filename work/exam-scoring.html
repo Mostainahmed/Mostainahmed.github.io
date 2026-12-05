@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English exams, scored by software · Syed Mostain Ahmed</title>
+<meta name="description" content="A complete online coaching app for the PTE English exam, where every answer was scored automatically.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#exam">Back to all work</a>
+<h1>English exams, scored by software</h1>
+<p class="sub">A complete online coaching app for the PTE English exam, where every answer was scored automatically.</p>
+<h2>The problem</h2>
+<p>Students preparing for the PTE English exam, which is similar to IELTS, need a lot of practice and quick, consistent feedback. Teachers can’t mark every practice answer, every day, for every student.</p>
+<h2>My part</h2>
+<p>We were a team of two. I built the backend and led the project end to end; a frontend engineer built the interface.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Teacher sets questions and tests
+  ──▶ student takes a practice test or mock exam (timed sections)
+  ──▶ answers saved ──▶ every answer scored automatically ──▶ result card
+  ──▶ student disagrees? ──▶ appeal ──▶ a teacher reviews it</div>
+<h2>Key decisions</h2>
+<ul><li><b>Automatic by default, human on request.</b> The software scored every answer. If a student thought the score was wrong, they could appeal, and a person looked at it.</li><li><b>Teachers own the content, software owns the marking.</b> Teachers set up the questions and tests. Evaluation of all answers was automatic.</li><li><b>One backend for the whole coaching business.</b> Practice tests, mock exams, quizzes, study plans and result cards, plus trainer applications and paid packages with instalments, promo codes and Stripe payments.</li><li><b>A secure API for the frontend.</b> Laravel with token-based login (Laravel Passport) and a MySQL database.</li></ul>
+
+<h2>Result</h2>
+<p>Students got a score for every practice answer without waiting for a teacher, and still had a person to turn to through appeals.</p>
+
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

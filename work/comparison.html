@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare suppliers side by side · Syed Mostain Ahmed</title>
+<meta name="description" content="A comparison table for choosing between suppliers, built on a shared client-side store.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#compare">Back to all work</a>
+<h1>Compare suppliers side by side</h1>
+<p class="sub">A comparison table for choosing between suppliers, built on a shared client-side store.</p>
+<h2>The problem</h2>
+<p>Buyers could only see suppliers as a list and open one profile at a time. To decide, they jumped back and forth. They needed a table with suppliers as columns, facts and evaluation answers row by row, and a way to share it with colleagues.</p>
+<h2>My part</h2>
+<p>I built the whole feature in Vue and TypeScript: the List or Side-by-side toggle, the comparison table, the evaluation answers under it with a question picker, a right-click menu (move to phase, add to project, share), shareable links, and a Pinia store for company profiles. It reused the existing APIs.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Toggle (saved in the browser) ──▶ Side-by-side view
+  └─ chosen phase ──▶ company IDs
+       └─ profile store: cached? use it : fetch the missing ones in parallel ──▶ cache
+  └─ table: header cells + fact rows + evaluation rows</div>
+<h2>Key decisions</h2>
+<ul><li><b>A dedicated store, not fetching inside the page.</b> It cached by company, avoided duplicate requests and kept the components simple. The cost: data could go stale, so I added explicit clear functions.</li><li><b>Frontend only.</b> I reused the existing APIs, so the backend didn’t need to change.</li><li><b>Behind a feature flag,</b> so we could roll it out slowly and switch it off without a deploy.</li><li><b>Measure adoption.</b> I added the view mode to an existing analytics event, so the product team could see how often people used it.</li></ul>
+<h2>What went wrong</h2>
+<ul><li>The question filter crashed for users whose browser still had an old saved setting: text where the code expected a list. I made it always return a list. Saved browser state is untrusted input.</li><li>A share link pointed to the wrong page. I switched to building links through the router.</li></ul>
+<h2>Result</h2>
+<p>Users compared suppliers side by side, including their evaluation answers, and shared the view with colleagues. The product team got usage numbers by view mode.</p>
+<h2>What I’d do differently</h2>
+<p>Unit tests for the store. A time limit on the cache. Keep the comparison state in the URL, so a shared link opens exactly the same view.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

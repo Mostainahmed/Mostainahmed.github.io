@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An expensive job that takes minutes · Syed Mostain Ahmed</title>
+<meta name="description" content="Making a slow, expensive ranking job safe to call from a browser or an AI assistant.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#work">Back to all work</a>
+<h1>An expensive job that takes minutes</h1>
+<p class="sub">Making a slow, expensive ranking job safe to call from a browser or an AI assistant.</p>
+<h2>The problem</h2>
+<p>Our data team built a better ranking that runs as a job. A run took minutes, and every run was expensive. A browser or an AI assistant can’t hold a request open that long. The app had to start a run, survive slow or lost replies, never run twice for the same question, and show results live.</p>
+<h2>My part</h2>
+<p>I built the async flow on both sides. In the Laravel app: start or join a run, accept the webhook, update the page live (Laravel Reverb), recover stuck requests, and admin actions to re-send or close them. In the Python service: the endpoints that start the data team’s job and send the result back, with pytest tests.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Browser ── start or join ──▶ Laravel ── lock, claim, fresh token ──▶ DB
+Laravel ── start job + callback URL ──▶ Microservice (Python) ──▶ ranking job
+   … minutes later …
+Microservice ── webhook(results, token) ──▶ Laravel ── check, save under lock
+DB change ── “settled” event ──▶ queue ──▶ WebSocket ──▶ Browser
+Watchdog (every minute) ── marks silent requests as failed</div>
+<h2>Key decisions</h2>
+<ul><li><b>Webhook, not an open request.</b> An early synchronous version held requests for minutes, and the server’s time limit killed it. I removed it and moved to webhooks.</li><li><b>Same question from the same customer joins the run in progress.</b> I used a row lock to decide who starts it, so two callers can’t both start the same run.</li><li><b>Never retry a timeout.</b> The service started the job before it answered, so a retry could start a second, expensive run. I only marked a run “failed” when the error proved nothing was sent.</li><li><b>A fresh token in every callback URL,</b> so a late reply from an old run couldn’t overwrite newer results.</li><li><b>A watchdog every minute</b> marked requests that stayed silent too long as failed.</li><li><b>No silent fallback.</b> If a run failed, the user saw “Try again”, not different results that looked the same.</li></ul>
+<h2>What went wrong</h2>
+<ul><li>We first set the “stuck” timeout equal to the service’s own time limit, so slow but healthy runs were reported as failed.</li><li>Our first version retried timeouts. That held calls for about 15 minutes and started duplicate jobs.</li><li>A wrong index name passed every mocked test. It only showed up against the real service.</li></ul>
+<h2>Result</h2>
+<p>Both ranking paths ran behind one switch: in the company profile, the portfolio view and the AI-assistant tool. The page updated live, with no polling. Admins could see stuck requests and fix them.</p>
+<h2>What I’d do differently</h2>
+<p>Agree a written callback contract with the data team on day one. Test against the real service early. Model the request as a proper state machine from the start.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

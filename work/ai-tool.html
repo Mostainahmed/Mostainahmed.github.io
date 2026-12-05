@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tool AI assistants can call · Syed Mostain Ahmed</title>
+<meta name="description" content="An MCP tool that stays honest when the work behind it is slow.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#work">Back to all work</a>
+<h1>A tool AI assistants can call</h1>
+<p class="sub">An MCP tool that stays honest when the work behind it is slow.</p>
+<h2>The problem</h2>
+<p>Customers wanted their AI assistants to ask “find suppliers like this one” from tools they already use. An assistant needs a stable contract and honest answers. If a filter wasn’t applied and the assistant doesn’t know, it tells the user something wrong.</p>
+<h2>My part</h2>
+<p>I built the “find similar companies” MCP tool on our MCP server, so it works on both the fast search and the slow async ranking.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Assistant ── call(supplier, filters) ──▶ MCP tool
+MCP tool ── start or join a run ──▶ async ranking
+MCP tool ── progress … progress … (under ~60 s) ──▶ Assistant
+  either: results + which filters were applied or ignored
+  or:     “still running, resume with this ID” ──▶ Assistant calls again</div>
+<h2>Key decisions</h2>
+<ul><li><b>One tool name, no “v2”.</b> Assistants and registries cache tool names, so a second name could never be removed. I kept one name and let a switch pick the backend.</li><li><b>One output schema for both paths.</b> I pinned it with a snapshot test, so a code change couldn’t quietly change the public contract.</li><li><b>Stream, then resume.</b> Clients drop at about 60 seconds. So I made the tool stream progress and hand back a request ID before that, so the assistant could call again to resume.</li><li><b>Errors an assistant can act on.</b> “Not found” must never look like “try again later”, or the assistant retries something that can never work.</li></ul>
+<h2>What went wrong</h2>
+<p>On the slow path, location filters were at first dropped without warning: “German suppliers” came back worldwide. I fixed it: the tool sent the filters and reported which were applied and which were ignored, based only on what the service confirmed.</p>
+<h2>Result</h2>
+<p>One stable tool on both ranking paths. It streamed progress, could resume, and told the assistant which filters it applied.</p>
+<h2>What I’d do differently</h2>
+<p>Design the response for both paths before building the first. Share a contract test with the service team.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every deploy checks the main journeys · Syed Mostain Ahmed</title>
+<meta name="description" content="Smoke tests after each deploy, and a full end-to-end suite in CI.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#ci">Back to all work</a>
+<h1>Every deploy checks the main journeys</h1>
+<p class="sub">Smoke tests after each deploy, and a full end-to-end suite in CI.</p>
+<h2>The problem</h2>
+<p>Users create projects, search suppliers, add them to phases and open profiles. Nothing automated checked these journeys after a release, so a broken deploy could reach customers unnoticed.</p>
+<h2>My part</h2>
+<p>I built the smoke tests and the full end-to-end suite in Cypress, the database fixtures, a faster login, and the CI steps in Bitbucket Pipelines. Colleagues had built the task runner that lets Cypress reach the database, and the test reporting.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">CI pipeline
+  ├─ after deploy ──▶ smoke step ──▶ Cypress (headless Chrome) ──▶ live app
+  └─ end-to-end step ──▶ docker-compose starts app + database ──▶ full Cypress suite
+Before each run: fixtures create a test user and data. After: fixtures clean up.</div>
+<h2>Key decisions</h2>
+<ul><li><b>Seed through the database, not the UI.</b> Much faster and more stable. The cost: the fixtures are tied to the database schema.</li><li><b>Wait for the real API call, not a fixed time.</b> Network intercepts made the tests faster and much less flaky.</li><li><b>Two suites.</b> A short smoke test after every deploy, and a deeper suite in a fresh, isolated environment.</li><li><b>Reuse the login.</b> A cached session instead of typing into the login form in every test.</li></ul>
+<h2>What went wrong</h2>
+<ul><li>Cleanup failed on a foreign key: a project pointed to its own default search. I cleared the link first and deleted child rows in order.</li><li>CI broke on a missing Cypress binary, a wrong cache path and an unsuitable browser image. I fixed the cache and added diagnostics.</li><li>One test stayed unstable. I skipped it rather than block every deploy, and kept it visible.</li></ul>
+<h2>Result</h2>
+<p>Every deploy was followed by an automatic check of the main user journeys.</p>
+<h2>What I’d do differently</h2>
+<p>Add contract tests for the API, and agree on a plan for flaky tests from day one.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

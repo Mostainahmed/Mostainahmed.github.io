@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One spreadsheet. Every open tab in sync. · Syed Mostain Ahmed</title>
+<meta name="description" content="Editing inside a project grid, with changes that reach every open tab without overwriting newer data.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="case">
+<a class="back" href="../index.html#grid">Back to all work</a>
+<h1>One spreadsheet. Every open tab in sync.</h1>
+<p class="sub">Editing inside a project grid, with changes that reach every open tab without overwriting newer data.</p>
+<h2>The problem</h2>
+<p>The workbench is a spreadsheet-like grid of all suppliers in a project. Users had to leave it to change a supplier’s phase or answer evaluation questions. With several tabs open, an edit in one tab could be lost or overwritten by another.</p>
+<h2>My part</h2>
+<p>Colleagues built the grid itself: virtualised rows, the column model and optimistic writes. I made phases and evaluation answers editable in the grid, widened it to suppliers in every phase, rebuilt the column picker as a modal, and hardened the real-time sync between open tabs.</p>
+<h2>How it worked</h2>
+<div class="flow" role="img" aria-label="Flow diagram">Cell edit ──▶ shown at once ──▶ saved through the API
+  ──▶ server broadcast (websocket) ──▶ other open grids
+  ──▶ light re-read ──▶ compare change stamps ──▶ keep only newer values</div>
+<h2>Key decisions</h2>
+<ul><li><b>A change stamp on every value.</b> On a change event, a tab re-reads and keeps only values that are newer than what it has.</li><li><b>Stamps in microseconds, not seconds.</b> Two edits in the same second looked like “no change”.</li><li><b>A clear only wins if it is the newest.</b> An empty value from the newest read counts as a delete. Older reads can’t clear or refill a cell, and an edit that is still being saved wins over a clear.</li><li><b>The same length rule as the server.</b> The browser counts characters the way the server does, so users don’t get surprise errors when saving.</li></ul>
+<h2>What went wrong</h2>
+<p>Races between re-reads, deletes and edits that were still being saved. I closed them one by one, each in a small, focused change.</p>
+<h2>Result</h2>
+<p>Users edited phases and evaluation answers right in the grid, and every open tab stayed in sync.</p>
+<h2>What I’d do differently</h2>
+<p>Model the cell states up front and write tests for the races directly, instead of finding them one at a time.</p>
+<h2>Talk to me about it</h2>
+<p>Happy to go deeper on any of this in an interview. Email me at <a data-mail="moc.liamg@demhaniatsom"></a>, or <a href="https://www.linkedin.com/in/mostain-ahmed/">find me on LinkedIn</a>.</p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>
