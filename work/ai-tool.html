@@ -16,7 +16,7 @@
 <h2>The problem</h2>
 <p>Customers wanted their AI assistants to ask “find suppliers like this one” from tools they already use. An assistant needs a stable contract and honest answers. If a filter wasn’t applied and the assistant doesn’t know, it tells the user something wrong.</p>
 <h2>My part</h2>
-<p>I built the “find similar companies” MCP tool on our MCP server, so it works on both the fast search and the slow async ranking.</p>
+<p>A colleague wrote the first version of the “find similar companies” MCP tool. I extended it so it works on both the fast search and the slow async ranking: streamed progress, a resume ID, and a report of which filters were really applied.</p>
 <h2>How it worked</h2>
 <div class="flow" role="img" aria-label="Flow diagram">Assistant ── call(supplier, filters) ──▶ MCP tool
 MCP tool ── start or join a run ──▶ async ranking
