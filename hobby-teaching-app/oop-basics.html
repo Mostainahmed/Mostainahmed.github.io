@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOP basics · Interactive lesson · Syed Mostain Ahmed</title>
+<meta name="description" content="An interactive, story-driven lesson on object-oriented programming: classes, objects, encapsulation, inheritance, composition, polymorphism and interfaces. With scenarios and a quiz.">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="learn.css?v=3">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body data-lesson="oop-basics">
+<header class="top">
+  <a class="brand" href="../">Syed Mostain Ahmed</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Interactive lessons</a><span aria-hidden="true">/</span><span id="lesson-title" aria-current="page">Lesson</span></nav>
+  <div id="meta" class="meta"></div>
+</header>
+<main class="grid">
+  <section class="stage-card" aria-label="Scene">
+    <div class="stage-bar"><div id="metrics" class="metrics" aria-live="polite"></div><button type="button" id="code-toggle" class="btn ghost small" aria-expanded="false" aria-controls="code-panel" hidden>Show code</button></div>
+    <div id="stage" class="stage"></div>
+    <div id="code-panel" class="code-panel" hidden></div>
+  </section>
+  <aside class="panel">
+    <div id="story" class="story" aria-live="polite"></div>
+    <div class="nav-row">
+      <button type="button" id="back" class="btn ghost">Back</button>
+      <button type="button" id="next" class="btn">Next</button>
+    </div>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> step through</p>
+  </aside>
+  <nav class="timeline-card" aria-label="Steps in this lesson">
+    <div class="tl-head"><span>In this lesson</span><span id="progress-label"></span></div>
+    <ol id="timeline" class="timeline"></ol>
+  </nav>
+  <aside class="learn-card" aria-label="What you will learn">
+    <h3>You'll learn</h3>
+    <ul id="learn-list" class="learn-list"></ul>
+  </aside>
+</main>
+<noscript><p class="summary">This lesson needs JavaScript to run.</p></noscript>
+<script type="module" src="engine.js?v=3"></script>
+</body>
+</html>
