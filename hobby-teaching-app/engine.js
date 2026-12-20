@@ -1,4 +1,4 @@
-// Runs one lesson page: story steps over an isometric scene, then (if the lesson has them)
+// Runs a lesson page: story steps over an isometric scene, then (if the lesson has them)
 // real-world scenarios and a quiz. The lesson file (lessons/<slug>.js) is plain data plus scene
 // drawings; all lesson text is escaped here.
 //
@@ -10,12 +10,46 @@
 //   quiz item:     { q, options, answer, why, step: <step id>, code? }
 import { esc } from './iso.js';
 
+const $ = (sel) => document.querySelector(sel);
+
+// Each lesson has its own small page (<slug>.html) with its own title, description and link
+// preview. The layout below is shared by every lesson, so a change here reaches all of them.
+// An old cached page may still carry the layout itself; then don't add it a second time.
+if (!document.querySelector('main.grid')) document.body.insertAdjacentHTML('afterbegin', `
+<header class="top">
+  <a class="brand" href="../">Syed Mostain Ahmed</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Interactive lessons</a><span aria-hidden="true">/</span><span id="lesson-title" aria-current="page">Lesson</span></nav>
+  <div id="meta" class="meta"></div>
+</header>
+<main class="grid">
+  <section class="stage-card" aria-label="Scene">
+    <div class="stage-bar"><div id="metrics" class="metrics" aria-live="polite"></div><button type="button" id="code-toggle" class="btn ghost small" aria-expanded="false" aria-controls="code-panel" hidden>Show code</button></div>
+    <div id="stage" class="stage"></div>
+    <div id="code-panel" class="code-panel" hidden></div>
+  </section>
+  <aside class="panel">
+    <div id="story" class="story" aria-live="polite"></div>
+    <div class="nav-row">
+      <button type="button" id="back" class="btn ghost">Back</button>
+      <button type="button" id="next" class="btn">Next</button>
+    </div>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> step through</p>
+  </aside>
+  <nav class="timeline-card" aria-label="Steps in this lesson">
+    <div class="tl-head"><span>In this lesson</span><span id="progress-label"></span></div>
+    <ol id="timeline" class="timeline"></ol>
+  </nav>
+  <aside class="learn-card" aria-label="What you will learn">
+    <h3>You'll learn</h3>
+    <ul id="learn-list" class="learn-list"></ul>
+  </aside>
+</main>`);
+
 const slug = document.body.dataset.lesson;
 // The page loads engine.js?v=N; the lesson file gets the same version, so a browser never mixes
 // a new engine with an old cached lesson (or the other way round).
 const version = new URL(import.meta.url).search;
 const lesson = (await import(`./lessons/${slug}.js${version}`)).default;
-const $ = (sel) => document.querySelector(sel);
 
 // Progress stays in this browser only (seen steps, best quiz score). Nothing is sent anywhere.
 const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
