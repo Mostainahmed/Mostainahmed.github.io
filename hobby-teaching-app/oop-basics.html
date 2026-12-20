@@ -39,6 +39,9 @@
   </aside>
 </main>
 <noscript><p class="summary">This lesson needs JavaScript to run.</p></noscript>
-<script type="module" src="engine.js?v=3"></script>
+<!-- Visitor counter: count each step (#/3, #/quiz) as its own page. Must run before site.js loads it. -->
+<script>window.goatcounter = { path: (p) => p + (location.hash || '#/1') };</script>
+<script src="../site.js" defer></script>
+<script type="module" src="engine.js?v=4"></script>
 </body>
 </html>

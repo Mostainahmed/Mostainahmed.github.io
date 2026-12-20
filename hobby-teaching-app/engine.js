@@ -251,5 +251,7 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.action === 'next-q') { quiz.at += 1; renderQuiz(); }
   else if (b.dataset.action === 'retry') { quiz = { at: 0, picks: [] }; renderQuiz(); }
 });
-window.addEventListener('hashchange', render);
+// Visitor counter: the lesson page tells GoatCounter to add the step to the path (#/3, #/quiz).
+// GoatCounter counts the first step itself; count each step change here.
+window.addEventListener('hashchange', () => { render(); window.goatcounter.count?.(); });
 render();

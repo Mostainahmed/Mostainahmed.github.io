@@ -8,6 +8,25 @@
     wrap: el.querySelector('.scene-wrap'),
     points: [...el.querySelectorAll('.points li')],
   }));
+  // Visitor counter (GoatCounter): count a story once per visit when it covers the middle of the
+  // screen for 1.5 seconds, so fast scrolling past it doesn't count as reading.
+  // If GoatCounter is blocked or not loaded yet, nothing is counted.
+  const storyTimers = new Map();
+  const storyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      clearTimeout(storyTimers.get(target));
+      storyTimers.delete(target);
+      if (!isIntersecting) return;
+      storyTimers.set(target, setTimeout(() => {
+        storyTimers.delete(target);
+        if (!window.goatcounter?.count) return;
+        window.goatcounter.count({ path: `story-${target.id}`, title: target.querySelector('h2')?.textContent.trim() || target.id, event: true });
+        storyObserver.unobserve(target);
+      }, 1500));
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  chapters.forEach(({ el }) => { if (el.id) storyObserver.observe(el); });
+
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   const clamp = (v) => Math.max(0, Math.min(1, v));
 
